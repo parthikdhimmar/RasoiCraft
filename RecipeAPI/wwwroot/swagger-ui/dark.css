@@ -1,0 +1,308 @@
+/* RasoiCraft Swagger dark theme */
+html,
+body,
+.swagger-ui {
+  background: #0b0f14 !important;
+  color: #e5e7eb !important;
+}
+
+.swagger-ui .topbar {
+  background: #050608 !important;
+  border-bottom: 1px solid #273244;
+}
+
+.swagger-ui .topbar a span {
+  color: #f8fafc !important;
+}
+
+.swagger-ui .info .title,
+.swagger-ui .info p,
+.swagger-ui .info li,
+.swagger-ui .opblock-tag,
+.swagger-ui label,
+.swagger-ui .model-title,
+.swagger-ui .response-col_status,
+.swagger-ui table thead tr th,
+.swagger-ui table tbody tr td,
+.swagger-ui section h4,
+.swagger-ui .parameter__name,
+.swagger-ui .parameter__type {
+  color: #f3f4f6 !important;
+}
+
+.swagger-ui .opblock-tag small,
+.swagger-ui .opblock-summary-description,
+.swagger-ui .opblock-description-wrapper p,
+.swagger-ui .parameter__extension,
+.swagger-ui .response-col_links,
+.swagger-ui .responses-inner h4,
+.swagger-ui .responses-inner h5 {
+  color: #aeb9c9 !important;
+}
+
+.swagger-ui .opblock,
+.swagger-ui section.models,
+.swagger-ui .scheme-container,
+.swagger-ui .model-box,
+.swagger-ui .responses-inner,
+.swagger-ui .dialog-ux .modal-ux {
+  background: #111827 !important;
+  border-color: #334155 !important;
+}
+
+.swagger-ui .opblock .opblock-summary,
+.swagger-ui section.models.is-open h4,
+.swagger-ui .model-container,
+.swagger-ui table thead tr {
+  border-color: #334155 !important;
+}
+
+.swagger-ui input,
+.swagger-ui textarea,
+.swagger-ui select,
+.swagger-ui .parameters-col_description input,
+.swagger-ui .parameters-col_description textarea {
+  background: #1f2937 !important;
+  color: #ffffff !important;
+  border: 1px solid #4b5563 !important;
+}
+
+.swagger-ui input::placeholder,
+.swagger-ui textarea::placeholder {
+  color: #94a3b8 !important;
+}
+
+.swagger-ui .btn {
+  color: #f8fafc !important;
+  border-color: #64748b !important;
+  background: #1e293b !important;
+}
+
+.swagger-ui .btn:hover {
+  background: #334155 !important;
+}
+
+.swagger-ui .btn.execute {
+  background: #65a30d !important;
+  border-color: #84cc16 !important;
+}
+
+.swagger-ui .highlight-code,
+.swagger-ui .microlight {
+  background: #020617 !important;
+  color: #dbeafe !important;
+}
+
+.swagger-ui .copy-to-clipboard {
+  background: #334155 !important;
+}
+
+.swagger-ui a {
+  color: #93c5fd !important;
+}
+
+.swagger-ui .model {
+  color: #dbeafe !important;
+}
+
+/* Theme switcher */
+.swagger-ui .topbar .wrapper {
+  display: flex !important;
+  align-items: center !important;
+}
+
+.swagger-theme-toggle {
+  width: 40px;
+  height: 36px;
+  margin-left: 12px;
+  padding: 0;
+  border: 1px solid #475569;
+  border-radius: 8px;
+  background: #111827;
+  color: #f8fafc;
+  cursor: pointer;
+  font-size: 20px;
+  line-height: 1;
+  transition: background .2s ease, color .2s ease, border-color .2s ease;
+}
+
+.swagger-theme-toggle:hover {
+  background: #334155;
+  border-color: #84cc16;
+}
+
+/* Light theme */
+body.swagger-light,
+body.swagger-light .swagger-ui {
+  background: #f8fafc !important;
+  color: #172033 !important;
+}
+
+body.swagger-light .swagger-ui .topbar {
+  background: #ffffff !important;
+  border-bottom-color: #dbe3ec;
+}
+
+body.swagger-light .swagger-ui .topbar a span {
+  color: #172033 !important;
+}
+
+body.swagger-light .swagger-ui .info .title,
+body.swagger-light .swagger-ui .info p,
+body.swagger-light .swagger-ui .info li,
+body.swagger-light .swagger-ui .opblock-tag,
+body.swagger-light .swagger-ui label,
+body.swagger-light .swagger-ui .model-title,
+body.swagger-light .swagger-ui .response-col_status,
+body.swagger-light .swagger-ui table thead tr th,
+body.swagger-light .swagger-ui table tbody tr td,
+body.swagger-light .swagger-ui section h4,
+body.swagger-light .swagger-ui .parameter__name,
+body.swagger-light .swagger-ui .parameter__type {
+  color: #172033 !important;
+}
+
+body.swagger-light .swagger-ui .opblock-tag small,
+body.swagger-light .swagger-ui .opblock-summary-description,
+body.swagger-light .swagger-ui .opblock-description-wrapper p,
+body.swagger-light .swagger-ui .parameter__extension,
+body.swagger-light .swagger-ui .response-col_links,
+body.swagger-light .swagger-ui .responses-inner h4,
+body.swagger-light .swagger-ui .responses-inner h5 {
+  color: #526174 !important;
+}
+
+body.swagger-light .swagger-ui .opblock,
+body.swagger-light .swagger-ui section.models,
+body.swagger-light .swagger-ui .scheme-container,
+body.swagger-light .swagger-ui .model-box,
+body.swagger-light .swagger-ui .responses-inner,
+body.swagger-light .swagger-ui .dialog-ux .modal-ux {
+  background: #ffffff !important;
+  border-color: #cbd5e1 !important;
+}
+
+body.swagger-light .swagger-ui .opblock .opblock-summary,
+body.swagger-light .swagger-ui section.models.is-open h4,
+body.swagger-light .swagger-ui .model-container,
+body.swagger-light .swagger-ui table thead tr {
+  border-color: #cbd5e1 !important;
+}
+
+body.swagger-light .swagger-ui input,
+body.swagger-light .swagger-ui textarea,
+body.swagger-light .swagger-ui select,
+body.swagger-light .swagger-ui .parameters-col_description input,
+body.swagger-light .swagger-ui .parameters-col_description textarea {
+  background: #ffffff !important;
+  color: #172033 !important;
+  border-color: #94a3b8 !important;
+}
+
+body.swagger-light .swagger-ui .btn {
+  color: #172033 !important;
+  border-color: #94a3b8 !important;
+  background: #f1f5f9 !important;
+}
+
+body.swagger-light .swagger-ui .btn:hover {
+  background: #e2e8f0 !important;
+}
+
+body.swagger-light .swagger-ui .highlight-code,
+body.swagger-light .swagger-ui .microlight {
+  background: #eef2f7 !important;
+  color: #172033 !important;
+}
+
+body.swagger-light .swagger-ui a {
+  color: #2563eb !important;
+}
+
+body.swagger-light .swagger-theme-toggle {
+  background: #f1f5f9;
+  color: #172033;
+  border-color: #94a3b8;
+}
+
+@media (max-width: 700px) {
+  .swagger-theme-toggle {
+    width: 36px;
+    height: 34px;
+    margin-left: 7px;
+  }
+}
+
+/* Dark Swagger polish: remove default white/gray Swagger panels. */
+body:not(.swagger-light) .swagger-ui .opblock-tag,
+body:not(.swagger-light) .swagger-ui .opblock-tag small,
+body:not(.swagger-light) .swagger-ui .opblock-summary-path,
+body:not(.swagger-light) .swagger-ui .opblock-summary-path__deprecated,
+body:not(.swagger-light) .swagger-ui .opblock-summary-description,
+body:not(.swagger-light) .swagger-ui .opblock-summary-method,
+body:not(.swagger-light) .swagger-ui .opblock-description-wrapper p,
+body:not(.swagger-light) .swagger-ui .opblock-section-header h4,
+body:not(.swagger-light) .swagger-ui .opblock-section-header label,
+body:not(.swagger-light) .swagger-ui .responses-inner h4,
+body:not(.swagger-light) .swagger-ui .responses-inner h5,
+body:not(.swagger-light) .swagger-ui .response-col_status,
+body:not(.swagger-light) .swagger-ui .response-col_description,
+body:not(.swagger-light) .swagger-ui .response-col_links,
+body:not(.swagger-light) .swagger-ui .parameter__name,
+body:not(.swagger-light) .swagger-ui .parameter__type,
+body:not(.swagger-light) .swagger-ui .parameter__extension {
+  color: #ffffff !important;
+}
+
+body:not(.swagger-light) .swagger-ui .opblock-body,
+body:not(.swagger-light) .swagger-ui .opblock-description-wrapper,
+body:not(.swagger-light) .swagger-ui .opblock-external-docs-wrapper,
+body:not(.swagger-light) .swagger-ui .opblock-title_normal,
+body:not(.swagger-light) .swagger-ui .opblock-section-header,
+body:not(.swagger-light) .swagger-ui .parameters-container,
+body:not(.swagger-light) .swagger-ui .responses-wrapper,
+body:not(.swagger-light) .swagger-ui .responses-inner,
+body:not(.swagger-light) .swagger-ui .response,
+body:not(.swagger-light) .swagger-ui .table-container,
+body:not(.swagger-light) .swagger-ui .request-body,
+body:not(.swagger-light) .swagger-ui .request-body-param {
+  background: #0f172a !important;
+  color: #ffffff !important;
+  border-color: #26364e !important;
+}
+
+body:not(.swagger-light) .swagger-ui .opblock-section-header {
+  box-shadow: 0 1px 0 #26364e !important;
+}
+
+body:not(.swagger-light) .swagger-ui .opblock-summary-control,
+body:not(.swagger-light) .swagger-ui .opblock-summary-control svg,
+body:not(.swagger-light) .swagger-ui .opblock-summary-control .arrow,
+body:not(.swagger-light) .swagger-ui section.models h4 svg,
+body:not(.swagger-light) .swagger-ui .expand-methods svg {
+  color: #ffffff !important;
+  fill: #ffffff !important;
+  stroke: #ffffff !important;
+}
+
+body:not(.swagger-light) .swagger-ui .model-box,
+body:not(.swagger-light) .swagger-ui .highlight-code,
+body:not(.swagger-light) .swagger-ui .microlight,
+body:not(.swagger-light) .swagger-ui pre {
+  background: #020617 !important;
+  color: #f8fafc !important;
+}
+
+body:not(.swagger-light) .swagger-ui .response-control-media-type__accept-controller,
+body:not(.swagger-light) .swagger-ui .response-control-media-type__accept-controller select,
+body:not(.swagger-light) .swagger-ui .examples-select,
+body:not(.swagger-light) .swagger-ui .example {
+  background: #111827 !important;
+  color: #ffffff !important;
+  border-color: #475569 !important;
+}
+
+body:not(.swagger-light) .swagger-ui .tab li button.tablinks,
+body:not(.swagger-light) .swagger-ui .tab li button.tablinks.active {
+  color: #ffffff !important;
+}

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RasoiCraft — Indian Recipes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700;900&family=Pacifico&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=20261118_v200">
+  <script>
+    (function() {
+      try {
+        var parentTheme = null;
+        try {
+          if (window.parent && window.parent !== window && window.parent.document && window.parent.document.documentElement) {
+            parentTheme = window.parent.document.documentElement.getAttribute('data-theme');
+          }
+        } catch (err) {}
+        var params = new URLSearchParams(window.location.search);
+        var t = parentTheme || localStorage.getItem('rc_theme') || localStorage.getItem('ss_theme') || params.get('theme') || 'light';
+        if (t !== 'dark' && t !== 'light') t = 'light';
+        document.documentElement.setAttribute('data-theme', t);
+        document.documentElement.classList.toggle('dark-theme', t === 'dark');
+        document.documentElement.classList.toggle('light-theme', t === 'light');
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body class="embedded-hero">
+  <main class="hero" aria-label="Animated recipe showcase">
+    <section class="hero-copy reference-copy" aria-label="Saffron and Salt introduction">
+      <p class="reference-eyebrow reveal-init">
+        <span class="reference-leaf" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19.5 4.5C12 4.3 6.5 7.2 5.7 13.4c-.3 2.2.5 4.1 2.2 5.1 1.9 1.1 4.4.3 5.5-1.5 1.3-2.1 1-4.8.8-6.2"/><path d="M4.5 20c2.4-4.1 5.3-6.7 9.2-8.8"/></svg></span>
+        MADE WITH LOVE, SERVED WITH TRADITION
+      </p>
+
+      <h1 class="reference-heading reveal-init">
+        Discover the<br>
+        Taste of <em>India</em>
+      </h1>
+
+      <div class="hero-recipe-title-box reveal-init">
+        <div class="recipe-title-window" aria-live="polite">
+          <span class="recipe-title recipe-title-current">Paneer Butter Masala</span>
+          <span class="recipe-title recipe-title-next" aria-hidden="true">Masala Dosa</span>
+        </div>
+      </div>
+
+      <p class="reference-description reveal-init">
+        Explore timeless Indian recipes made with real ingredients<br class="desktop-break">
+        and authentic flavours.
+      </p>
+
+      <div class="reference-actions reveal-init">
+        <button class="reference-primary magnetic" type="button" onclick="window.top.location.hash='#/recipes'">
+          Explore Recipes <span aria-hidden="true">→</span>
+        </button>
+        <button class="reference-secondary" type="button" onclick="window.top.location.hash='#/categories'">
+          Browse Categories
+        </button>
+      </div>
+
+      <div class="reference-features reveal-init" aria-label="RasoiCraft values">
+        <article>
+          <span class="feature-icon feature-leaf" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19.5 4.5C12 4.3 6.5 7.2 5.7 13.4c-.3 2.2.5 4.1 2.2 5.1 1.9 1.1 4.4.3 5.5-1.5 1.3-2.1 1-4.8.8-6.2"/><path d="M4.5 20c2.4-4.1 5.3-6.7 9.2-8.8"/></svg></span>
+          <div><strong>Homemade Goodness</strong><small>Pure ingredients</small></div>
+        </article>
+        <article>
+          <span class="feature-icon feature-chili" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M18.5 5.5c-1.2 4.2-4.7 5.1-7.4 7.6-2 1.8-3.7 4.3-6.2 3.5-1.3-.4-1.9-1.4-1.4-2.5.6-1.4 2.4-1.6 3.5-.7"/><path d="M18.5 5.5c1.1-.5 1.9-1.2 2.2-2.5"/></svg></span>
+          <div><strong>Authentic Flavours</strong><small>Traditional taste</small></div>
+        </article>
+        <article>
+          <span class="feature-icon feature-heart" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.8 8.8c0 5.1-8.8 10.2-8.8 10.2S3.2 13.9 3.2 8.8A4.6 4.6 0 0 1 12 6.4a4.6 4.6 0 0 1 8.8 2.4Z"/></svg></span>
+          <div><strong>Made with Love</strong><small>From our kitchen</small></div>
+        </article>
+      </div>
+    </section>
+
+    <div class="hero-stage">
+      <div class="orbit-field" aria-label="Featured recipe wheel">
+        <div class="stage-aura" aria-hidden="true"></div>
+
+        <div class="recipe-wheel" id="recipeWheel">
+          <article class="wheel-item" style="--slot:180deg" data-index="0">
+            <div class="item-upright">
+              <figure class="dish plate--tray">
+                <div class="dish-bob">
+                  <img src="assets/plate1.png" alt="Paneer Butter Masala recipe">
+                </div>
+              </figure>
+            </div>
+          </article>
+
+          <article class="wheel-item" style="--slot:270deg" data-index="1">
+            <div class="item-upright">
+              <figure class="dish">
+                <div class="dish-bob">
+                  <img src="assets/plate2.png" alt="Masala Dosa recipe">
+                </div>
+              </figure>
+            </div>
+          </article>
+
+          <article class="wheel-item" style="--slot:0deg" data-index="2">
+            <div class="item-upright">
+              <figure class="dish">
+                <div class="dish-bob">
+                  <img src="assets/plate3.png" alt="Butter Pav Bhaji recipe">
+                </div>
+              </figure>
+            </div>
+          </article>
+
+          <article class="wheel-item" style="--slot:90deg" data-index="3">
+            <div class="item-upright">
+              <figure class="dish">
+                <div class="dish-bob">
+                  <img src="assets/plate4.png" alt="Hariyali Chicken recipe">
+                </div>
+              </figure>
+            </div>
+          </article>
+
+          <article class="wheel-item" style="--slot:45deg" data-index="4">
+            <div class="item-upright">
+              <figure class="dish">
+                <div class="dish-bob">
+                  <img src="assets/plate5.png" alt="Gulab Jamun recipe">
+                </div>
+              </figure>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="script.js?v=20261118_v200"></script>
+</body>
+</html>

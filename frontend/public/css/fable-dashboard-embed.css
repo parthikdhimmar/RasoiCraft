@@ -1,0 +1,61 @@
+/* Animated dashboard host inside the normal Saffron & Salt home page. */
+body.fable-dashboard-route{
+  margin:0 !important;
+  background:#fffaf5 !important;
+  overflow-x:hidden !important;
+  overflow-y:auto !important;
+}
+[data-theme="dark"] body.fable-dashboard-route,
+body.dark-theme.fable-dashboard-route {
+  background: #0c0a09 !important;
+}
+body.fable-dashboard-route #site-nav,
+body.fable-dashboard-route > footer{
+  display:block !important;
+}
+body.fable-dashboard-route #app{
+  width:100% !important;
+  min-height:0 !important;
+  margin:0 !important;
+  padding:0 !important;
+  overflow:visible !important;
+  background:#fffaf5 !important;
+}
+[data-theme="dark"] body.fable-dashboard-route #app,
+body.dark-theme.fable-dashboard-route #app {
+  background: #0c0a09 !important;
+}
+.fable-dashboard-host{
+  width:100%;
+  margin:0;
+  padding:0;
+  overflow:hidden;
+  background:#fff;
+}
+[data-theme="dark"] .fable-dashboard-host,
+body.dark-theme .fable-dashboard-host {
+  background: #0c0a09 !important;
+}
+.fable-dashboard-frame{
+  display:block;
+  width:100%;
+  height:calc(100vh - 78px);
+  min-height:650px;
+  border:0;
+  margin:0;
+  padding:0;
+  background:#fff;
+}
+[data-theme="dark"] .fable-dashboard-frame,
+body.dark-theme .fable-dashboard-frame {
+  background: #0c0a09 !important;
+}
+@media (max-width:1120px){
+  .fable-dashboard-frame{height:720px;min-height:720px;}
+}
+@media (max-width:720px){
+  .fable-dashboard-frame{height:690px;min-height:690px;}
+}
+@media (max-width:420px){
+  .fable-dashboard-frame{height:650px;min-height:650px;}
+}
