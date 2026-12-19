@@ -1,14 +1,16 @@
+const API_ORIGIN = (process.env.NEXT_PUBLIC_API_URL || "https://rasoicraft.onrender.com").replace(/\/+$/, "");
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   async rewrites() {
     return [
       {
         source: "/api/:path*",
-        destination: "http://127.0.0.1:5001/api/:path*"
+        destination: `${API_ORIGIN}/api/:path*`
       },
       {
         source: "/uploads/:path*",
-        destination: "http://127.0.0.1:5001/uploads/:path*"
+        destination: `${API_ORIGIN}/uploads/:path*`
       },
       {
         source: "/images/:path*",
