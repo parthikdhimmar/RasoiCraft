@@ -9099,7 +9099,7 @@ ${trendingDarkSection(visibleRecipes.filter(function (r) { return r.isTrending =
     const loggedIn = typeof isLoggedIn === 'function' ? isLoggedIn() : Boolean(localStorage.getItem('ss_token'));
     const logoutBtn = document.getElementById('navLogoutBtn');
     if (logoutBtn) {
-      logoutBtn.style.display = loggedIn ? 'inline-flex' : 'none';
+      logoutBtn.style.setProperty('display', loggedIn ? 'inline-flex' : 'none', 'important');
     }
     const bellWrap = document.getElementById('navBellWrap');
     if (bellWrap) {
