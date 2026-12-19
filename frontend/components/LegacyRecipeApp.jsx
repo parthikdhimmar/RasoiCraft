@@ -214,6 +214,7 @@ const legacyShell = String.raw`
   <button type="button"
           class="icon-btn nav-action-icon nav-logout-btn notranslate"
           id="navLogoutBtn"
+          style="display: none;"
           onclick="logoutUser()"
           aria-label="Logout"
           title="Logout">
