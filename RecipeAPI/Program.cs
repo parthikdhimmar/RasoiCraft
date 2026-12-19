@@ -13,13 +13,15 @@ using System.Text;
 var builder = WebApplication.CreateBuilder(args);
 builder.Configuration
     .SetBasePath(AppContext.BaseDirectory)
-    .AddJsonFile("appsettings.json", optional: true, reloadOnChange: true);
+    .AddJsonFile("appsettings.json", optional: true, reloadOnChange: true)
+    .AddEnvironmentVariables();
 if (File.Exists(@"D:\RasoiCraft\RecipeAPI\appsettings.json"))
 {
     builder.Configuration.AddJsonFile(@"D:\RasoiCraft\RecipeAPI\appsettings.json", optional: true, reloadOnChange: true);
 }
 builder.Logging.ClearProviders();
 builder.Logging.AddConsole();
+SupabaseStorageService.Configure(builder.Configuration);
 
 // ================= BASIC SERVICES =================
 builder.Services.AddControllers();
@@ -70,8 +72,15 @@ builder.Services.AddSwaggerGen(c =>
 });
 
 // ================= DATABASE =================
-var rawConn = builder.Configuration.GetConnectionString("DefaultConnection") ?? "Data Source=SaffronSaltRecipeDb.db";
-if (rawConn.Contains("Data Source=", StringComparison.OrdinalIgnoreCase))
+var rawConn = builder.Configuration.GetConnectionString("DefaultConnection")
+    ?? Environment.GetEnvironmentVariable("DATABASE_URL")
+    ?? "Data Source=SaffronSaltRecipeDb.db";
+
+var isPostgres = rawConn.Contains("Host=", StringComparison.OrdinalIgnoreCase)
+    || rawConn.StartsWith("postgres://", StringComparison.OrdinalIgnoreCase)
+    || rawConn.StartsWith("postgresql://", StringComparison.OrdinalIgnoreCase);
+
+if (!isPostgres && rawConn.Contains("Data Source=", StringComparison.OrdinalIgnoreCase))
 {
     var idx = rawConn.IndexOf("Data Source=", StringComparison.OrdinalIgnoreCase);
     var filename = rawConn.Substring(idx + 12).Trim(';', ' ', '"');
@@ -91,17 +100,36 @@ if (rawConn.Contains("Data Source=", StringComparison.OrdinalIgnoreCase))
         rawConn = $"Data Source={chosen}";
     }
 }
+
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
-    options.UseSqlite(rawConn)
-);
+{
+    if (isPostgres)
+        options.UseNpgsql(rawConn);
+    else
+        options.UseSqlite(rawConn);
+});
 
 // ================= CORS =================
+var allowedOriginsRaw = builder.Configuration["Cors:AllowedOrigins"];
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("FrontendPolicy", policy =>
-        policy.AllowAnyOrigin()
-              .AllowAnyHeader()
-              .AllowAnyMethod());
+    {
+        if (!string.IsNullOrWhiteSpace(allowedOriginsRaw))
+        {
+            var origins = allowedOriginsRaw.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+            policy.WithOrigins(origins)
+                  .AllowAnyHeader()
+                  .AllowAnyMethod()
+                  .AllowCredentials();
+        }
+        else
+        {
+            policy.AllowAnyOrigin()
+                  .AllowAnyHeader()
+                  .AllowAnyMethod();
+        }
+    });
 });
 
 // ================= DEPENDENCY INJECTION =================
@@ -158,9 +186,16 @@ app.MapControllers();
 using (var scope = app.Services.CreateScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
-    DatabaseSchemaFixer.Apply(db);
-    db.Database.EnsureCreated();
-    DatabaseSchemaFixer.Apply(db);
+    if (db.Database.IsNpgsql())
+    {
+        db.Database.Migrate();
+    }
+    else
+    {
+        DatabaseSchemaFixer.Apply(db);
+        db.Database.EnsureCreated();
+        DatabaseSchemaFixer.Apply(db);
+    }
 }
 
 app.Run();

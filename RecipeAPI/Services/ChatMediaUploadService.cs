@@ -38,6 +38,14 @@ public static class ChatMediaUploadService
             throw new ArgumentException("Only JPG, PNG, WEBP, GIF images and MP4, WEBM, MOV videos are allowed.");
         }
 
+        var fileName = $"{Guid.NewGuid():N}{extension}";
+
+        if (SupabaseStorageService.IsConfigured())
+        {
+            var publicUrl = await SupabaseStorageService.UploadAsync(file, $"chat/{fileName}");
+            return (publicUrl, mediaType);
+        }
+
         var webRoot = environment.WebRootPath;
         if (string.IsNullOrWhiteSpace(webRoot))
             webRoot = Path.Combine(environment.ContentRootPath, "wwwroot");
@@ -45,7 +53,6 @@ public static class ChatMediaUploadService
         var uploadFolder = Path.Combine(webRoot, "uploads", "chat");
         Directory.CreateDirectory(uploadFolder);
 
-        var fileName = $"{Guid.NewGuid():N}{extension}";
         var filePath = Path.Combine(uploadFolder, fileName);
 
         await using var stream = File.Create(filePath);

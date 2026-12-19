@@ -37,6 +37,13 @@ public static class ImageUploadService
         if (!AllowedExtensions.Contains(extension))
             throw new ArgumentException("Only JPG, JPEG, PNG, WEBP, and GIF images are allowed.");
 
+        var fileName = $"{Guid.NewGuid():N}{extension.ToLowerInvariant()}";
+
+        if (SupabaseStorageService.IsConfigured())
+        {
+            return await SupabaseStorageService.UploadAsync(file, $"{folder}/{fileName}");
+        }
+
         var webRoot = environment.WebRootPath;
         if (string.IsNullOrWhiteSpace(webRoot))
             webRoot = Path.Combine(environment.ContentRootPath, "wwwroot");
@@ -44,7 +51,6 @@ public static class ImageUploadService
         var uploadFolder = Path.Combine(webRoot, "uploads", folder);
         Directory.CreateDirectory(uploadFolder);
 
-        var fileName = $"{Guid.NewGuid():N}{extension.ToLowerInvariant()}";
         var filePath = Path.Combine(uploadFolder, fileName);
 
         await using var stream = File.Create(filePath);
