@@ -1859,7 +1859,7 @@ function getAuthorAvatar(recipe) {
     });
     const cards = sortedList.length
       ? sortedList.map(trendingDarkCard).join('')
-      : '<div class="td-empty">No trending recipes yet. Mark a recipe as Trending to show it here.</div>';
+      : `<div class="td-empty">${window.__rcApiPending > 0 ? 'Loading trending recipes, please wait...' : 'No trending recipes yet. Mark a recipe as Trending to show it here.'}</div>`;
     const nav = sortedList.length > 1
       ? `<button type="button" class="td-arrow td-prev" onclick="scrollTrendingDark(-1)" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m15 18-6-6 6-6"/></svg></button>
        <button type="button" class="td-arrow td-next" onclick="scrollTrendingDark(1)" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg></button>`
@@ -2581,7 +2581,7 @@ function getAuthorAvatar(recipe) {
         </div>
         <div class="home-category-carousel" aria-label="Shop by category carousel">
           <button type="button" class="home-category-arrow home-category-arrow-left" data-category-previous aria-label="Show previous categories"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></button>
-          <div class="cat-rail" id="homeCategoryRail">${popularCategories.length ? popularCategories.map(catCard).join('') : '<div class="empty-category">No categories yet. Add your first recipe to create one.</div>'}</div>
+          <div class="cat-rail" id="homeCategoryRail">${popularCategories.length ? popularCategories.map(catCard).join('') : `<div class="empty-category">${window.__rcApiPending > 0 ? 'Loading categories, please wait...' : 'No categories yet. Add your first recipe to create one.'}</div>`}</div>
           <button type="button" class="home-category-arrow home-category-arrow-right" data-category-next aria-label="Show next categories"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></button>
         </div>
         <div class="home-category-navigation" data-category-dots aria-label="Category carousel pages">

@@ -1,12 +1,79 @@
 
 const API_BASE_URL = "/api";
 
+(function initTopProgressBar() {
+  if (typeof window === "undefined") return;
+  window.__rcApiPending = 0;
+  let barEl = null;
+  let timer = null;
+  let progress = 0;
+
+  function ensureBar() {
+    if (barEl && document.body.contains(barEl)) return barEl;
+    if (!document.body) return null;
+    barEl = document.createElement("div");
+    barEl.id = "rcTopProgressBar";
+    barEl.style.cssText = [
+      "position:fixed",
+      "top:0",
+      "left:0",
+      "height:3px",
+      "width:0%",
+      "background:linear-gradient(90deg,#ff6b1a,#ff9a3c,#ff6b1a)",
+      "box-shadow:0 0 8px rgba(255,107,26,0.65)",
+      "z-index:999999",
+      "pointer-events:none",
+      "opacity:0",
+      "transition:width 0.25s ease,opacity 0.25s ease"
+    ].join(";");
+    document.body.appendChild(barEl);
+    return barEl;
+  }
+
+  window.__rcProgressStart = function () {
+    window.__rcApiPending = (window.__rcApiPending || 0) + 1;
+    const bar = ensureBar();
+    if (!bar) return;
+    if (window.__rcApiPending === 1) {
+      progress = 12;
+      bar.style.opacity = "1";
+      bar.style.width = progress + "%";
+      clearInterval(timer);
+      timer = setInterval(() => {
+        if (progress < 88) {
+          progress += Math.max(0.5, (90 - progress) * 0.06);
+          bar.style.width = progress.toFixed(1) + "%";
+        }
+      }, 250);
+    }
+  };
+
+  window.__rcProgressDone = function () {
+    window.__rcApiPending = Math.max(0, (window.__rcApiPending || 1) - 1);
+    if (window.__rcApiPending > 0) return;
+    clearInterval(timer);
+    const bar = ensureBar();
+    if (!bar) return;
+    bar.style.width = "100%";
+    setTimeout(() => {
+      if (window.__rcApiPending === 0 && bar) {
+        bar.style.opacity = "0";
+        setTimeout(() => {
+          if (window.__rcApiPending === 0 && bar) bar.style.width = "0%";
+        }, 260);
+      }
+    }, 180);
+  };
+})();
+
 window.RecipeApi = {
   // ==========================================
   // COMMON API REQUEST
   // ==========================================
 
   async request(path, options = {}) {
+    if (typeof window !== "undefined" && window.__rcProgressStart) window.__rcProgressStart();
+    try {
     const token = localStorage.getItem("ss_token");
     const uid = this.getCurrentUserId();
 
@@ -44,6 +111,9 @@ window.RecipeApi = {
     }
 
     return await response.json();
+    } finally {
+      if (typeof window !== "undefined" && window.__rcProgressDone) window.__rcProgressDone();
+    }
   },
 
   // ==========================================
