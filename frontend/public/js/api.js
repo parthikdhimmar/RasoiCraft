@@ -31,6 +31,7 @@ const API_BASE_URL = "/api";
   }
 
   window.__rcProgressStart = function () {
+    if (window.__rcInitialLoadDone) return;
     window.__rcApiPending = (window.__rcApiPending || 0) + 1;
     const bar = ensureBar();
     if (!bar) return;
@@ -49,17 +50,19 @@ const API_BASE_URL = "/api";
   };
 
   window.__rcProgressDone = function () {
+    if (window.__rcInitialLoadDone) return;
     window.__rcApiPending = Math.max(0, (window.__rcApiPending || 1) - 1);
     if (window.__rcApiPending > 0) return;
+    window.__rcInitialLoadDone = true;
     clearInterval(timer);
     const bar = ensureBar();
     if (!bar) return;
     bar.style.width = "100%";
     setTimeout(() => {
-      if (window.__rcApiPending === 0 && bar) {
+      if (bar) {
         bar.style.opacity = "0";
         setTimeout(() => {
-          if (window.__rcApiPending === 0 && bar) bar.style.width = "0%";
+          if (bar) bar.style.width = "0%";
         }, 260);
       }
     }, 180);
