@@ -20534,9 +20534,17 @@ body {
 }
 
 .td-panel {
-  background: #2a2420;
+  background: url('/assets/heroes/trending_white.png') center/cover no-repeat;
   border-radius: 18px;
   padding: 20px 32px 22px !important;
+  box-shadow: 0 14px 34px rgba(30, 20, 12, .12);
+  border: 1px solid rgba(30, 20, 12, .08);
+}
+
+[data-theme="dark"] .td-panel,
+body.dark-theme .td-panel,
+html[data-theme="dark"] .td-panel {
+  background: url('/assets/heroes/trending_black.png') center/cover no-repeat;
   box-shadow: 0 14px 34px rgba(30, 20, 12, .28);
   border: 1px solid rgba(255, 255, 255, .06);
 }
