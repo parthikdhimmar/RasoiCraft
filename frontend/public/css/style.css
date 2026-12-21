@@ -28054,6 +28054,10 @@ html[data-theme="dark"] .fav-guest-banner {
 }
 
 .contact-info-card-dark .info-value,
+.contact-info-card-dark .info-row-val,
+.contact-info-card-dark .info-row-text,
+.contact-info-card-dark p,
+.contact-info-card-dark span,
 .contact-info-card-dark a {
   color: #1a1410 !important;
 }
