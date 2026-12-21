@@ -1870,7 +1870,7 @@ function getAuthorAvatar(recipe) {
         <div class="td-panel">
           <div class="td-head">
             <div class="td-head-left">
-              <h2 class="td-title">Trending This Week</h2>
+              <h2 class="td-title">Trending This <span class="td-title-accent">Week</span></h2>
               <p class="td-subtitle">Explore this week’s most-loved recipes.</p>
             </div>
             <a class="td-browse" href="#/recipes">Browse all recipes <span aria-hidden="true">→</span></a>
