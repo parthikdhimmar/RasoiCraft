@@ -28034,15 +28034,54 @@ html[data-theme="dark"] .fav-guest-banner {
   color: #7d6b5e;
 }
 
-/* Right Get In Touch Dark Card */
+/* Right Get In Touch Card */
 .contact-info-card-dark {
-  background: #211812;
-  border: 1px solid #362920;
-  color: #ffffff;
+  background: #ffffff;
+  border: 1px solid #ede3da;
+  color: #1a1410;
   position: relative;
   overflow: hidden;
   display: flex;
   flex-direction: column;
+}
+
+.contact-info-card-dark .info-card-title {
+  color: #1a1410 !important;
+}
+
+.contact-info-card-dark .info-card-subtitle {
+  color: #6f6156 !important;
+}
+
+.contact-info-card-dark .info-value,
+.contact-info-card-dark a {
+  color: #1a1410 !important;
+}
+
+[data-theme="dark"] .contact-info-card-dark,
+body.dark-theme .contact-info-card-dark,
+html[data-theme="dark"] .contact-info-card-dark {
+  background: #211812;
+  border: 1px solid #362920;
+  color: #ffffff;
+}
+
+[data-theme="dark"] .contact-info-card-dark .info-card-title,
+body.dark-theme .contact-info-card-dark .info-card-title,
+html[data-theme="dark"] .contact-info-card-dark .info-card-title,
+[data-theme="dark"] .contact-info-card-dark .info-value,
+body.dark-theme .contact-info-card-dark .info-value,
+html[data-theme="dark"] .contact-info-card-dark .info-value,
+[data-theme="dark"] .contact-info-card-dark a,
+body.dark-theme .contact-info-card-dark a,
+html[data-theme="dark"] .contact-info-card-dark a {
+  color: #ffffff !important;
+}
+
+[data-theme="dark"] .contact-info-card-dark .info-card-subtitle,
+body.dark-theme .contact-info-card-dark .info-card-subtitle,
+html[data-theme="dark"] .contact-info-card-dark .info-card-subtitle {
+  color: #c7b8ac !important;
 }
 
 .info-card-decor {
