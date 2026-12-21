@@ -20534,7 +20534,7 @@ body {
 }
 
 .td-panel {
-  background: url('/assets/heroes/trending_white.png') center/cover no-repeat;
+  background: url('/assets/heroes/trending_white.png') center/cover no-repeat !important;
   border-radius: 18px;
   padding: 20px 32px 22px !important;
   box-shadow: 0 14px 34px rgba(30, 20, 12, .12);
@@ -20544,7 +20544,7 @@ body {
 [data-theme="dark"] .td-panel,
 body.dark-theme .td-panel,
 html[data-theme="dark"] .td-panel {
-  background: url('/assets/heroes/trending_black.png') center/cover no-repeat;
+  background: url('/assets/heroes/trending_black.png') center/cover no-repeat !important;
   box-shadow: 0 14px 34px rgba(30, 20, 12, .28);
   border: 1px solid rgba(255, 255, 255, .06);
 }
