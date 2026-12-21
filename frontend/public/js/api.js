@@ -31,7 +31,7 @@ const API_BASE_URL = "/api";
   }
 
   window.__rcProgressStart = function () {
-    if (window.__rcInitialLoadDone) return;
+    if (window.__rcInitialLoadDone || sessionStorage.getItem("rc_initial_loaded") === "1") return;
     window.__rcApiPending = (window.__rcApiPending || 0) + 1;
     const bar = ensureBar();
     if (!bar) return;
@@ -50,10 +50,11 @@ const API_BASE_URL = "/api";
   };
 
   window.__rcProgressDone = function () {
-    if (window.__rcInitialLoadDone) return;
+    if (window.__rcInitialLoadDone || sessionStorage.getItem("rc_initial_loaded") === "1") return;
     window.__rcApiPending = Math.max(0, (window.__rcApiPending || 1) - 1);
     if (window.__rcApiPending > 0) return;
     window.__rcInitialLoadDone = true;
+    sessionStorage.setItem("rc_initial_loaded", "1");
     clearInterval(timer);
     const bar = ensureBar();
     if (!bar) return;
@@ -62,7 +63,8 @@ const API_BASE_URL = "/api";
       if (bar) {
         bar.style.opacity = "0";
         setTimeout(() => {
-          if (bar) bar.style.width = "0%";
+          if (bar && bar.parentNode) bar.parentNode.removeChild(bar);
+          barEl = null;
         }, 260);
       }
     }, 180);
